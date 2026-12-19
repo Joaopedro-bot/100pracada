@@ -1,15 +1,16 @@
 {
   "name": "liga-da-galera",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run build && npm start",
     "build": "next build",
-    "start": "next start",
+    "start": "node --env-file-if-exists=.env.local server/index.mjs --site",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "dev:api": "node --env-file-if-exists=.env.local --watch server/index.mjs",
-    "start:api": "node --env-file-if-exists=.env.local server/index.mjs"
+    "start:api": "node --env-file-if-exists=.env.local server/index.mjs",
+    "test:site": "node tests/site-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

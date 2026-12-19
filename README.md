@@ -1,24 +1,19 @@
 # Liga da Galera
 
-Jogo de leilão de futebol para amigos.
-
-## O que rolou
-- Supabase removido. Agora: Next.js + Express + Socket.IO + JSON.
-- Os 18 jogadores começam com overall 0.
-- Salas, leilões, elencos, partidas e fotos ficam em `data/`.
-- `data/db.json` é gerado automaticamente no primeiro início.
+Futebol entre amigos. Agora **tudo roda no mesmo servidor**: interface, API, Socket.IO e db.json. Sem Vercel ou Supabase.
 
 ## Rodar
 1. `npm install`
-2. Copie `.env.example` para `.env.local` e preencha ADMIN_EMAIL e ADMIN_PASSWORD (12+ caracteres).
-3. Terminal 1: `npm run dev:api`
-4. Terminal 2: `npm run dev`
-5. Abra http://localhost:3000.
+2. Copie `.env.example` para `.env.local` e defina ADMIN_EMAIL e ADMIN_PASSWORD (12+ caracteres).
+3. `npm run dev`
+4. Abra http://localhost:3000.
 
-## Hospedar
-Render: `npm run start:api`, disco persistente em /var/data, DATA_DIR=/var/data, FRONTEND_ORIGIN com URL do frontend e credenciais admin.
-Vercel: NEXT_PUBLIC_API_URL com URL do Render.
-Sem disco persistente, os dados podem ser perdidos.
+## Render
+- Web Service, branch main.
+- Build: `npm install && npm run build`
+- Start: `npm start`
+- Variáveis: ADMIN_EMAIL e ADMIN_PASSWORD.
+- Grava automaticamente em `data/db.json`. Para preservar dados, use disco persistente em /var/data e DATA_DIR=/var/data.
 
 ## Pendências
-Bots, mata-mata, formato misto e funcionalidades avançadas. Testes: `npm test`, `npm run typecheck`, `npm run build`.
+Bots, mata-mata e detalhes avançados.

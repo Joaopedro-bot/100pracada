@@ -10,8 +10,11 @@ import {Store} from "./store.mjs";
 import {GameError,applyRpc,tick,query,inRoom,editPlayer} from "./engine.mjs";
 const base=path.dirname(fileURLToPath(import.meta.url));
 const dataDirectory=process.env.DATA_DIR||path.join(base,"..","data");
-const port=Number(process.env.PORT||4000);
-const origins=(process.env.FRONTEND_ORIGIN||"http://localhost:3000,http://127.0.0.1:3000").split(",").map(x=>x.trim()).filter(Boolean);
+const port=Number(process.env.PORT||3000);
+const serveSite=process.argv.includes("--site");
+const siteRoot=path.join(base,"..","out");
+if(serveSite&&!fs.existsSync(path.join(siteRoot,"index.html")))throw new Error("Interface não compilada. Execute npm run build antes de npm start.");
+const origins=[`http://localhost:${port}`,`http://127.0.0.1:${port}`,process.env.RENDER_EXTERNAL_URL,...(process.env.FRONTEND_ORIGIN||"").split(",")].map(x=>x?.trim().replace(/\/$/,"")).filter(Boolean);
 const seed=JSON.parse(fs.readFileSync(path.join(base,"seed.json"),"utf8"));
 const store=new Store(dataDirectory,seed);
 const imageDir=path.join(store.directory,"images");fs.mkdirSync(imageDir,{recursive:true,mode:0o700});
@@ -105,6 +108,7 @@ io.on("connection",socket=>{
  });
 });
 const timer=setInterval(()=>{try{const result=store.transact(s=>{const rooms=tick(s,Date.now());return {changed:rooms.length>0,rooms}});for(const id of result.rooms)emit(id)}catch(e){console.error("Falha no tick:",e.message)}},500);timer.unref();
+if(serveSite){app.use(express.static(siteRoot,{index:"index.html",dotfiles:"deny"}));}
 app.use((_req,res)=>res.status(404).json({error:"Rota não encontrada"}));
 app.use((error,_req,res,_next)=>{const status=error.status>=400&&error.status<600?error.status:500;if(status>=500)console.error(error.message);res.status(status).json({error:status===500?"Erro interno do servidor":error.message})});
 http.listen(port,"0.0.0.0",()=>console.log("Liga da Galera API na porta "+port+"; dados em "+store.file));
