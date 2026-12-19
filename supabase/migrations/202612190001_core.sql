@@ -232,7 +232,7 @@ begin
  update public.rooms set status='competition' where id=r.id;
 end $$;
 create or replace function public.advance_competition(p_room uuid) returns void language plpgsql security definer set search_path='' as $$
-declare r public.rooms; m public.matches; h public.room_members; a public.room_members; minute int; prev int; x float; y float; power_h float; power_a float; attacking uuid; chosen int; g1 int; g2 int; kind text; chance float; attack_factor float; defense_factor float;
+declare r public.rooms; m public.matches; h public.room_members; a public.room_members; minute int; prev int; x float; y float; power_h float; power_a float; attacking uuid; chosen int; g1 int; g2 int; event_kind text; chance float; attack_factor float; defense_factor float;
 begin
  select * into r from public.rooms where id=p_room for update;
  if not found or r.status<>'competition' then return; end if;
@@ -268,9 +268,9 @@ begin
    if a.intensity='alta' then attack_factor=attack_factor*(case when minute<=48 then 1.15 else .85 end); end if;
   end if;
   chance=0.15*attack_factor*defense_factor;
-  kind=case when y<chance then 'goal' when y<0.55 then 'save' else 'shot' end;
+  event_kind=case when y<chance then 'goal' when y<0.55 then 'save' else 'shot' end;
   select lot into chosen from public.team_players where member_id=attacking order by md5(m.seed::text||minute||lot) limit 1;
-  insert into public.match_events(match_id,minute,team_id,lot,kind) values(m.id,minute,attacking,chosen,kind);
+  insert into public.match_events(match_id,minute,team_id,lot,kind) values(m.id,minute,attacking,chosen,event_kind);
  end loop;
  select count(*) filter(where team_id=h.id and kind='goal'),count(*) filter(where team_id=a.id and kind='goal') into g1,g2 from public.match_events where match_id=m.id;
  update public.matches set home_goals=g1,away_goals=g2,status=case when clock_timestamp()>=m.ends_at then 'finished' else 'live' end where id=m.id;
