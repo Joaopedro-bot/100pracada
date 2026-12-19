@@ -1,0 +1,1 @@
+import type {Member,Match} from "./types";export function maxBid(balance:number,slots:number,minimum:number):number;export function standings(members:Member[],matches:Match[]):{id:string;name:string;games:number;w:number;d:number;l:number;gf:number;ga:number;points:number}[];

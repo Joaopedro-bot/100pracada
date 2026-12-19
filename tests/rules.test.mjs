@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {maxBid,standings} from '../lib/rules.mjs';
+test('reserva orçamento inclusive com 0 vagas',()=>{assert.equal(maxBid(100,5,1),96);assert.equal(maxBid(5,5,1),1);assert.equal(maxBid(10,0,1),0)});
+test('classificação ignora jogo em curso e aplica 3/1/0',()=>{const teams=[{id:'a',team_name:'A'},{id:'b',team_name:'B'},{id:'c',team_name:'C'}];const matches=[{status:'finished',home_id:'a',away_id:'b',home_goals:2,away_goals:1},{status:'finished',home_id:'b',away_id:'c',home_goals:0,away_goals:0},{status:'live',home_id:'c',away_id:'a',home_goals:8,away_goals:0}];assert.deepEqual(standings(teams,matches).map(r=>[r.id,r.points]),[['a',3],['c',1],['b',1]])});

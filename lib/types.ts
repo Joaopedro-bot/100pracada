@@ -1,0 +1,10 @@
+export type Player={id:string;name:string;nickname:string|null;overall:number;position:string;active:boolean;image_url:string|null};
+export type Room={id:string;code:string;name:string;host:string;status:string;budget:number;squad_size:number;auction_seconds:number;increment:number;min_bid:number;max_members:number;current_lot:number|null;ends_at:string|null;leader_id:string|null;high_bid:number};
+export type Member={id:string;room_id:string;user_id:string;name:string;team_name:string;balance:number;ready:boolean;tactic:string;mentality:string;intensity:string;lineup:number[]};
+export type Lot={room_id:string;lot:number;player_id:string;snapshot:Player;status:string};
+export type Acquisition={room_id:string;lot:number;member_id:string;price:number};
+export type Bid={id:number;lot:number;member_id:string;amount:number;created_at:string};
+export type Message={id:number;member_id:string;body:string;created_at:string};
+export type Match={id:string;home_id:string;away_id:string;home_goals:number|null;away_goals:number|null;status:string;starts_at:string|null;ends_at:string|null};
+export type Event={id:number;match_id:string;minute:number;team_id:string;lot:number|null;kind:string};
+export type State={room:Room;members:Member[];lots:Lot[];acquisitions:Acquisition[];bids:Bid[];messages:Message[];matches:Match[];events:Event[]};
